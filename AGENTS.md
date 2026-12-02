@@ -17,8 +17,22 @@ The `.claude/skills/` folder holds `write-plan` (drafts `plan/PLAN.md`) and `cle
 
 ## Structure and content
 
-`content/business.ts` holds the starter's shared business details and sample copy. When building a
-site, write page-specific copy directly in the route's `app/**/page.tsx` as JSX children of named React
+File ownership for this pottery studio site:
+
+- `site.config.json` `name` is the studio name everywhere (header, footer, titles, wordmark, the HTML
+  overlays on the hero tape label and kiln plate). `content/business.ts` reads it; never repeat it as a literal.
+- `content/business.ts`: setup literals (`headline`, `publicEmail`, `publicPhone`, `mapAddress`, `openingSchedule`), each stored once as a double-quoted JSON-syntax string literal; `business` and `openingHours` derive from them.
+- `content/workshops.ts`, `courses.ts`, `memberships.ts`, `teachers.ts`, `glazes.ts`: typed collections,
+  validated by `lib/catalog.ts` (tests and build). `content/labels.ts`: words shown around collection values.
+- `app/**/page.tsx`: page copy in visit order. The hero headline renders `{headline}` from `content/business.ts` in `<Hero.Heading>`;
+  the location landmark appears only in `FindUs.Note` (Home) and the marked sentence on Contact.
+- `components/art/`: inline SVG artwork; `components/decor.tsx` background motifs; `components/edges.tsx`
+  section edges (each edge's `fill` must match its section background). None may contain business text.
+- `public/hero/hero-{light,dark}.webp`: the painted hero, one per theme with identical composition and an
+  empty left side for the headline. Replace both together; they must contain no text.
+- `components/site-header.tsx` / `site-footer.tsx`: nav labels and footer copy.
+
+Write page-specific copy directly in the route's `app/**/page.tsx` as JSX children of named React
 components. Put headings, calls to action, labels and captions in page order. Backing components
 own the semantic markup, Tailwind styles, accessibility and behavior.
 
@@ -81,3 +95,13 @@ and Pages never import/read it. Keep site.config.json, the form and workflow out
 light/dark captures after a fresh normal build and run node --test jamstacks/config.test.mjs separately.
 Each new template needs its own business-led layout/fonts/art and OG image; do not ship the neutral
 starter as a final design. Remove `plan/` and `.claude/skills/` before publishing a gallery template once reviewed.
+
+<!-- BEGIN:nextjs-agent-rules -->
+
+## This is NOT the Next.js you know
+
+This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
+
+This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
+
+<!-- END:nextjs-agent-rules -->

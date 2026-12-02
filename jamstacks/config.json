@@ -1,0 +1,23 @@
+{
+  "name": "Kiln & Clay Collective",
+  "description": "Display wheel-throwing workshops, 6-week courses, open-studio memberships, and a class enquiry form.",
+  "tech": "next",
+  "type": "pottery",
+  "style": "earthy",
+  "internal": false,
+  "components": [
+    "support-form"
+  ],
+  "configFile": "site.config.json",
+  "screenshots": {
+    "light": "jamstacks/home-light.jpg",
+    "dark": "jamstacks/home-dark.jpg",
+    "theme": {
+      "strategy": "media"
+    }
+  },
+  "setup": {
+    "path": "jamstacks/setup.json",
+    "sha256": "a0539f6f83b329c82723ce3a476ae9c93f311e8e59dd292b7e159d7d8b228996"
+  }
+}

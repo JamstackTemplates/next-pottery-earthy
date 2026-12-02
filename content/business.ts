@@ -1,35 +1,43 @@
-// Neutral starter content. Replace with the owner's real details or a template's fictitious brief.
+// The studio's shared facts. Each value is stored once here and read by every page, the footer,
+// metadata and the structured data. Page prose never restates them.
+import { parseOpeningHours, type OpeningHours } from '../lib/hours.ts';
+import { site } from '../lib/site.ts';
+
+export const headline: string = "Get your hands in clay.";
+export const publicEmail = "studio@next-pottery-earthy.jamstacks.net";
+export const publicPhone: string = "(505) 555-0148";
+export const mapAddress: string = "740 Cerrillos Road, Unit 4, Santa Fe, NM, 87505, US";
+export const openingSchedule: string = "Tu-Th 10:00–21:00; Fr 10:00–21:30; Sa 09:00–18:00; Su 12:00–17:00";
+export const openingHours = parseOpeningHours(openingSchedule);
+
 export interface Business {
-  /** Public display name; also update site.config.json's name when renaming. */
+  /** Public display name. It comes from site.config.json `name`; rename the studio there. */
   name: string;
-  /** Short headline for the home page. */
-  tagline: string;
-  /** Plain-text introduction used by the page and fallback metadata. */
-  introduction: string;
-  /** Public contact address, never a private notification destination. */
+  /** Public contact address shown on every page, never a private notification destination. */
   email: string;
-  /** Public number; blank hides it. */
+  /** Public phone number as it should be displayed. Blank hides every phone row. */
   phone: string;
-  /** Contact copy; the hosted form supports name, email and message only. */
-  enquiries: {
-    /** Contact page heading. */
-    title: string;
-    /** No booking, payment or delivery promises. */
-    introduction: string;
-    /** Suggestions for the message, not additional form inputs. */
-    usefulToInclude: string[];
-  };
+  /** Comma-joined postal address. Blank hides the address, map and "Find us" address block. */
+  address: string;
+  /**
+   * Studio hours (front desk and open studio) in the site.config.json `timeZone`.
+   * Omit both times for a closed day. Same-day intervals only: no hours past midnight.
+   * An empty array hides the hours table and the open-now badge.
+   */
+  hours: OpeningHours[];
 }
 
 export const business: Business = {
-  name: 'Jamstacks starter',
-  tagline: 'A foundation for your next website.',
-  introduction: 'Replace this neutral content with the business story, services and details that matter to its visitors.',
-  email: 'hello@example.com',
-  phone: '',
-  enquiries: {
-    title: 'Get in touch',
-    introduction: 'Send a question or enquiry. Arrangements are confirmed only when the business replies.',
-    usefulToInclude: ['What you would like to discuss', 'Any relevant dates or details'],
-  },
+  name: site.name,
+  email: publicEmail,
+  phone: publicPhone,
+  address: mapAddress,
+  hours: openingHours,
 };
+
+/** One-line display address (omitting a trailing ISO country code), or '' when blank. */
+export function formattedAddress(address = business.address): string {
+  const trimmed = address.trim();
+  if (!trimmed) return '';
+  return trimmed.replace(/,\s*[A-Z]{2}$/, '');
+}

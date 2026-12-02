@@ -1,0 +1,363 @@
+{
+  "schema": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "name",
+      "description",
+      "headline",
+      "introduction",
+      "email"
+    ],
+    "properties": {
+      "name": {
+        "type": "string",
+        "title": "Website title",
+        "maxLength": 100
+      },
+      "timeZone": {
+        "type": "string",
+        "title": "Time zone",
+        "maxLength": 80,
+        "format": "time-zone",
+        "ui": {
+          "widget": "time-zone"
+        }
+      },
+      "description": {
+        "type": "string",
+        "title": "Search description",
+        "maxLength": 300,
+        "description": "Used in search and link previews.",
+        "ui": {
+          "widget": "textarea"
+        }
+      },
+      "headline": {
+        "type": "string",
+        "title": "Homepage headline",
+        "maxLength": 120,
+        "description": "Main hero heading on the homepage."
+      },
+      "introduction": {
+        "type": "string",
+        "title": "Homepage introduction",
+        "maxLength": 500,
+        "description": "Introduce your studio in your own words.",
+        "ui": {
+          "widget": "textarea"
+        }
+      },
+      "email": {
+        "type": "string",
+        "title": "Public email",
+        "maxLength": 254,
+        "format": "email",
+        "ui": {
+          "autocomplete": "email"
+        }
+      },
+      "phone": {
+        "type": "string",
+        "title": "Public phone",
+        "maxLength": 32,
+        "format": "tel",
+        "ui": {
+          "autocomplete": "tel"
+        }
+      },
+      "address": {
+        "type": [
+          "object",
+          "null"
+        ],
+        "title": "Physical address",
+        "description": "Shown on the public website and used for Google Maps.",
+        "additionalProperties": false,
+        "properties": {
+          "streetAddress": {
+            "type": "string",
+            "title": "Street address",
+            "maxLength": 150,
+            "ui": {
+              "autocomplete": "street-address"
+            }
+          },
+          "addressLocality": {
+            "type": "string",
+            "title": "Town or city",
+            "maxLength": 100,
+            "ui": {
+              "autocomplete": "address-level2"
+            }
+          },
+          "addressRegion": {
+            "type": "string",
+            "title": "Region",
+            "maxLength": 100,
+            "ui": {
+              "autocomplete": "address-level1"
+            }
+          },
+          "postalCode": {
+            "type": "string",
+            "title": "Postcode",
+            "maxLength": 30,
+            "ui": {
+              "autocomplete": "postal-code"
+            }
+          },
+          "addressCountry": {
+            "type": "string",
+            "title": "Country code",
+            "maxLength": 2,
+            "format": "country-code",
+            "ui": {
+              "autocomplete": "country",
+              "placeholder": "US"
+            }
+          }
+        },
+        "required": [
+          "streetAddress",
+          "addressLocality",
+          "addressCountry"
+        ]
+      },
+      "hours": {
+        "type": [
+          "object",
+          "null"
+        ],
+        "title": "Studio hours",
+        "description": "Use 24-hour times such as 10:00–21:00. Leave a day blank if you’re closed.",
+        "additionalProperties": false,
+        "properties": {
+          "monday": {
+            "type": "string",
+            "title": "Monday",
+            "maxLength": 15,
+            "format": "office-hours",
+            "ui": {
+              "placeholder": "10:00–21:00"
+            }
+          },
+          "tuesday": {
+            "type": "string",
+            "title": "Tuesday",
+            "maxLength": 15,
+            "format": "office-hours",
+            "ui": {
+              "placeholder": "10:00–21:00"
+            }
+          },
+          "wednesday": {
+            "type": "string",
+            "title": "Wednesday",
+            "maxLength": 15,
+            "format": "office-hours",
+            "ui": {
+              "placeholder": "10:00–21:00"
+            }
+          },
+          "thursday": {
+            "type": "string",
+            "title": "Thursday",
+            "maxLength": 15,
+            "format": "office-hours",
+            "ui": {
+              "placeholder": "10:00–21:00"
+            }
+          },
+          "friday": {
+            "type": "string",
+            "title": "Friday",
+            "maxLength": 15,
+            "format": "office-hours",
+            "ui": {
+              "placeholder": "10:00–21:00"
+            }
+          },
+          "saturday": {
+            "type": "string",
+            "title": "Saturday",
+            "maxLength": 15,
+            "format": "office-hours",
+            "ui": {
+              "placeholder": "09:00–18:00"
+            }
+          },
+          "sunday": {
+            "type": "string",
+            "title": "Sunday",
+            "maxLength": 15,
+            "format": "office-hours",
+            "ui": {
+              "placeholder": "12:00–17:00"
+            }
+          }
+        }
+      }
+    }
+  },
+  "files": {
+    "app/contact/page.tsx": "f5d7471bf1a7b1b8e06458a52eff107b71b470ce00c5e26bbcf82ea3561920fc",
+    "app/membership/page.tsx": "de344150e91a540079d765b138c707147f215aeff6b172ff863f5c36d27a9c7e",
+    "app/page.tsx": "71c47761618fe36dde9bc4fd99e326b706de18467da93dbe84e3f574e6a5938b",
+    "content/business.ts": "bdfde17c83ca5259b6cf05b5a4d9ef2960ff55bc75dc4b635802dfaddf6464c3",
+    "site.config.json": "ebe1d49f834e21393d868167d71aa266eeed60331686c3570cc5c879e06636db"
+  },
+  "bindings": {
+    "name": {
+      "file": "site.config.json",
+      "property": "name"
+    },
+    "timeZone": {
+      "file": "site.config.json",
+      "property": "timeZone"
+    },
+    "description": {
+      "file": "site.config.json",
+      "property": "description"
+    },
+    "headline": {
+      "file": "content/business.ts",
+      "find": "\"Get your hands in clay.\"",
+      "format": "tsValue"
+    },
+    "introduction": {
+      "file": "app/page.tsx",
+      "find": "Try the wheel in a single evening, stay for a six-week course, then keep a shelf of your own in the open studio.",
+      "format": "jsxText"
+    },
+    "email": {
+      "file": "content/business.ts",
+      "find": "\"studio@next-pottery-earthy.jamstacks.net\"",
+      "format": "tsValue"
+    },
+    "phone": {
+      "file": "content/business.ts",
+      "find": "\"(505) 555-0148\"",
+      "format": "tsValue"
+    },
+    "address": {
+      "file": "content/business.ts",
+      "find": "\"740 Cerrillos Road, Unit 4, Santa Fe, NM, 87505, US\"",
+      "format": "tsValue",
+      "capture": {
+        "pattern": "(?<street>.+), (?<city>[^,]+), (?<region>[^,]+), (?<postal>[^,]+), (?<country>[A-Z]{2})",
+        "fields": {
+          "streetAddress": "street",
+          "addressLocality": "city",
+          "addressRegion": "region",
+          "postalCode": "postal",
+          "addressCountry": "country"
+        }
+      },
+      "project": {
+        "parts": [
+          {
+            "fields": [
+              "address.streetAddress",
+              "address.addressLocality",
+              "address.addressRegion",
+              "address.postalCode",
+              "address.addressCountry"
+            ],
+            "separator": ", "
+          }
+        ]
+      }
+    },
+    "hours": {
+      "file": "content/business.ts",
+      "find": "\"Tu-Th 10:00–21:00; Fr 10:00–21:30; Sa 09:00–18:00; Su 12:00–17:00\"",
+      "format": "tsValue",
+      "capture": {
+        "pattern": "Tu-Th (?<tueThu>[^;]+); Fr (?<fri>[^;]+); Sa (?<sat>[^;]+); Su (?<sun>[^;]+)",
+        "fields": {
+          "tuesday": "tueThu",
+          "wednesday": "tueThu",
+          "thursday": "tueThu",
+          "friday": "fri",
+          "saturday": "sat",
+          "sunday": "sun"
+        }
+      },
+      "project": {
+        "parts": [
+          {
+            "fields": [
+              "hours.monday"
+            ],
+            "prefix": "Mo "
+          },
+          {
+            "fields": [
+              "hours.tuesday"
+            ],
+            "prefix": "Tu "
+          },
+          {
+            "fields": [
+              "hours.wednesday"
+            ],
+            "prefix": "We "
+          },
+          {
+            "fields": [
+              "hours.thursday"
+            ],
+            "prefix": "Th "
+          },
+          {
+            "fields": [
+              "hours.friday"
+            ],
+            "prefix": "Fr "
+          },
+          {
+            "fields": [
+              "hours.saturday"
+            ],
+            "prefix": "Sa "
+          },
+          {
+            "fields": [
+              "hours.sunday"
+            ],
+            "prefix": "Su "
+          }
+        ],
+        "separator": "; "
+      }
+    }
+  },
+  "textReplacements": [
+    {
+      "whenChanged": [
+        "address"
+      ],
+      "file": "app/page.tsx",
+      "find": "      <FindUs.Note>A short walk from Railyard Park; look for the roller door with the kiln vent above it.</FindUs.Note>\n",
+      "replace": ""
+    },
+    {
+      "whenChanged": [
+        "address"
+      ],
+      "file": "app/contact/page.tsx",
+      "find": "        {address ? <p className=\"mt-5 border-l-4 border-[var(--accent)] pl-4 text-muted\">Two minutes on foot from Railyard Park, with step-free entry through the roller door.</p> : null}\n",
+      "replace": ""
+    },
+    {
+      "whenChanged": [
+        "hours"
+      ],
+      "file": "app/membership/page.tsx",
+      "find": " Mondays the studio is closed while the kilns are loaded.",
+      "replace": ""
+    }
+  ]
+}

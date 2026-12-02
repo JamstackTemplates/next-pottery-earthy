@@ -1,7 +1,8 @@
 {
-  "name": "Jamstacks starter",
-  "description": "A neutral Next.js foundation for Jamstacks websites.",
-  "domain": "",
+  "name": "Kiln & Clay Collective",
+  "description": "Wheel-throwing workshops for beginners, six-week pottery courses and open-studio memberships with kiln access. Send a class enquiry.",
+  "domain": "next-pottery-earthy.jamstacks.net",
+  "timeZone": "America/Denver",
   "jamstacks": {
     "siteId": "",
     "cdnUrl": "https://cdn.jamstacks.net"

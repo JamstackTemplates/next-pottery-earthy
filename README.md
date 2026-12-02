@@ -1,69 +1,72 @@
-# JamstackTemplates Next.js starter
+# Kiln & Clay Collective: pottery studio website
 
-The shared starter for Next.js templates in the `JamstackTemplates` organization. Its canonical home is
-`JamstackTemplates/template-next`, alongside the templates generated from it.
-It is not a gallery design or a published demo. Business content is sample content. No application code
-in a website created from this template depends on the starter checkout or the portal repository.
+A static Next.js website for a community pottery studio: beginner wheel-throwing workshops, six-week
+courses, open-studio memberships and a class enquiry form. The business is fictitious sample content
+for the Jamstacks gallery; replace it with your own studio's details. Nothing here depends on the
+starter checkout or the portal repository.
 
-## Build your website
-
-Start in the checkout of the repository GitHub created from `JamstackTemplates/template-next`. All
-starter files are already present. Local development requires Node 24 or later and npm.
-
-To build a new site, fill in `plan/PLAN.md`, then tell the coding agent **`Implement plan/PLAN.md`**.
-In Claude Code, `/write-plan <business description>` drafts the brief for you. For a gallery template,
-pass the table row: `/write-plan next-type-style | Business | Description | Form purpose`.
-After reviewing the finished site, run `/cleanup-plan` or delete `plan/` and `.claude/skills/` by hand
-to remove all initial build instructions.
-
-To preview locally, run `npm ci` and `npm run dev` from the repository root.
+Local development requires Node 24 or later and npm. Run `npm ci`, then `npm run dev`.
 
 ## Pages
 
 | Route | Purpose |
 | --- | --- |
-| `/` | Minimal content-driven home page and Organization JSON-LD |
-| `/contact/` | Hosted support form when configured; visible email alternative |
-| `/404.html` | Friendly static error page |
+| `/` | Hero, three ways in, next course starts, the beginner workshop, open studio, teachers, find us |
+| `/workshops/` | One-off workshops on the ware board, what happens to your pots, practical FAQ |
+| `/courses/` | Six-week course runs with a level/day filter, week-by-week plan, what's included, teachers |
+| `/membership/` | Open-studio tiers on the ware rack, how the studio runs, studio hours |
+| `/contact/` | Hosted enquiry form when configured, email fallback, contact details, hours, map |
+| `/404.html` | "Cracked in the kiln" error page |
 
 ## Make it yours
 
 | File | Owns |
 | --- | --- |
-| `content/business.ts` | Shared business name, contact details and starter sample copy |
-| `app/page.tsx`, `app/<route>/page.tsx` | Page composition and editable copy such as headings and calls to action |
-| `content/menu.ts` or `content/services.ts` (add when needed) | Industry-specific typed collections |
-| `site.config.json` | Public name, description, hostname, optional timeZone and Jamstacks integration |
-| `app/tailwind.input.css` | Theme tokens, utility mappings and small shared styles |
-| `components/site-header.tsx`, `site-footer.tsx` | Replaceable navigation and visual shell |
-| `lib/structured-data.ts` | Schema type/properties derived from real content |
-| `app/sitemap.ts` | Public routes; update when adding a page |
+| `site.config.json` | Studio name (shown in the header, footer, titles, wordmark and art overlays), description, domain and time zone |
+| `content/business.ts` | Email, phone, address and studio hours, each stored once. A blank phone or street hides those rows; an empty hours list hides the hours and open-now badge |
+| `content/workshops.ts` | Workshops: price, length, sessions, minimum age, take-home line, glaze tile, availability |
+| `content/courses.ts` | Six-week course runs: start date, weekday and times, price, `placesLeft`, `availability`, teacher and glaze |
+| `content/memberships.ts` | Open-studio tiers: price, access, shelf space, clay, firings, guest passes, availability |
+| `content/teachers.ts` | Teachers and the tool drawn on their plaque |
+| `content/glazes.ts` | House glazes that colour the test tiles |
+| `content/labels.ts` | Short labels shown with the collections (availability words, "Enquire", filter labels) |
+| `app/page.tsx`, `app/<route>/page.tsx` | Each page's headings, paragraphs, calls to action and FAQ, in page order |
+| `components/site-header.tsx`, `components/site-footer.tsx` | Navigation labels, footer line and footer note |
+| `app/tailwind.input.css` | Palette (light and dark), textures, tape, peg rail, firing-log paper |
+| `public/hero/hero-light.webp`, `hero-dark.webp` | The painted hero scene, one per theme with an identical composition; swap both together |
+| `components/art/`, `components/decor.tsx`, `components/edges.tsx` | SVG artwork (test tile, pots, kiln, ware rack, tools, 404 art), faint background motifs, and the pottery-shaped section edges (coil rim, throwing ridges, glaze drip, torn paper) |
+| `lib/structured-data.ts` | `LocalBusiness`, `Course` and `CourseInstance` JSON-LD derived from content |
 
-Edit page copy in the route file, for example `<Hero.Heading>Seasonal flowers</Hero.Heading>`
-in `app/page.tsx` for the Home page. The backing
-component owns the styling and interactions. Use typed fields for data the site needs to look up or
-reuse. For example, change `business.email` to update Contact. Rename in `business.name` and
-`site.config.json.name`. Add a typed core-content file for frequent owner edits: a food menu should use
-the existing sections/items/price/availability model; changes such as sold out, seasonal or a new section
-should be data edits with actionable content tests. Do not add business content to configuration: the
-Jamstacks provisioner replaces that file wholesale, possibly adding `provisioningId`.
+Common edits:
 
-## Appearance and optional local-business features
+- **A course fills up:** in `content/courses.ts`, set that run's `placesLeft: 0` and `availability: 'full'`.
+  The Home tile, the Courses row (greyed, with a waitlist enquiry button) and the filter update together.
+- **New term:** add runs with new IDs and `startDate`s; each date must fall on the run's `weekday`
+  (0 = Sunday). Remove finished runs.
+- **Pause a workshop:** set its `availability` to `'paused'` (the enquiry button disappears).
+- **Change the headline:** edit the single string inside `<Hero.Heading>` in `app/page.tsx`. The last
+  word is accented automatically.
+- **Location wording:** the landmark is named only in the `FindUs.Note` sentence in `app/page.tsx` and
+  the marked sentence beside the address in `app/contact/page.tsx`. Reword or delete them when you move.
 
-The starter uses system fonts, neutral Tailwind v4 tokens and the published `jamstacks` package's
-ThemeProvider, ThemeScript and DarkModeToggle. No font download or font licence file is needed for
-system fonts. Each designed template chooses and documents self-hosted font packages and their licences.
-Utilities live in components; colours originate in CSS tokens with light, automatic-dark and explicit-dark
-values plus `@theme inline` mappings. Keep the hosted form's primary fill dark enough for white text.
-Keyboard focus, reduced motion and print styles are included. The footer credit is yours to keep,
-reword or remove.
+`npm test` validates every collection (unique IDs, whole-dollar prices, same-day times, start dates on
+their weekday, places and availability agreeing, glaze and teacher references) and names the item to fix.
+The pages run the same checks at build time.
 
-For a business with visiting hours, add address/directions/hours to typed content, set the IANA `timeZone`
-in site.config.json and use optional `GoogleMap`, `TimeZoneNote` and `OpenBadge` components. GoogleMap
-accepts an address and descriptive title; map helpers need no key. `OpenBadge` accepts seven
-`OpeningHours` records, uses the business zone and refreshes each minute in the browser; static/no-JS
-output is neutral. Same-day intervals only: overnight hours fail validation and need a tested extension
-before use. The baseline home page does not load a map or assert opening hours.
+## Appearance
+
+Fraunces (variable, with its SOFT and WONK axes) for display type and Karla for body text, both
+self-hosted from the `@fontsource-variable/fraunces` and `@fontsource/karla` npm packages under the
+SIL Open Font License. Colours are tokens in `app/tailwind.input.css` with light, automatic-dark and
+explicit-dark values; the terracotta primary carries white button text in both modes. The jamstacks
+ThemeProvider, ThemeScript and DarkModeToggle handle the theme. All artwork is inline SVG and contains no
+business-specific text: the name on the hero's tape label and the kiln's plate is live HTML from
+`site.config.json`. The hero painting has a light and a dark version; the page shows whichever matches
+the active theme. Its left side is left empty for the headline, so keep that when replacing it.
+
+Studio hours use the `timeZone` in `site.config.json` (`America/Denver` for the sample). The open-now
+badge and today's highlighted row are computed in the browser and refresh every minute; static output
+shows only the hours table. Hours are same-day intervals only; overnight hours fail validation.
 
 ## Public configuration
 
