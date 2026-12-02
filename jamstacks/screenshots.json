@@ -8,15 +8,15 @@
   "captures": [
     {
       "mode": "light",
-      "sha256": "4883a93a45dec0e260cb531cd2afda401eded98d830c22b0793f770579f7feff",
+      "sha256": "ae6c2f4431d2b9b48bc5d2ec2c87081c9144e302c65847eedca69d0dfeadd603",
       "file": "jamstacks/home-light.jpg",
-      "bytes": 274407
+      "bytes": 274957
     },
     {
       "mode": "dark",
-      "sha256": "926b9cfecb9987e6d1bb2918cca794cb615b7534dd9aa9d9978697f4ee3604cb",
+      "sha256": "4753d83e2a453ef066ad1f218b556d1f54834f34bf0d6fbb01752c8fbf06df7e",
       "file": "jamstacks/home-dark.jpg",
-      "bytes": 239622
+      "bytes": 240472
     }
   ]
 }
